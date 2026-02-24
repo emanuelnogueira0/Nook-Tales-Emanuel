@@ -53,11 +53,22 @@
 %}
 
 {% if displayed %}
-  <div
-    class="announcement-bar announcement-bar-{{ section.id }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.visibility }}"
-    role="region"
-    style="--columns-desktop: {{ section.settings.columns_desktop }};--columns-mobile: {{ section.settings.columns_mobile }};--gap-desktop:{{ section.settings.desktop_spacing | divided_by: 10.0 }}rem;--gap-mobile:{{ section.settings.mobile_spacing | divided_by: 10.0 }}rem;"
-  >
+
+  {% comment %} Task01 {% endcomment %}
+  {%- if section.settings.bar_link != blank -%}
+    <a
+      href="{{ section.settings.bar_link }}"
+      class="announcement-bar announcement-bar-{{ section.id }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.visibility }}"
+      style="display: block; text-decoration: none; --columns-desktop: {{ section.settings.columns_desktop }};--columns-mobile: {{ section.settings.columns_mobile }};--gap-desktop:{{ section.settings.desktop_spacing | divided_by: 10.0 }}rem;--gap-mobile:{{ section.settings.mobile_spacing | divided_by: 10.0 }}rem;"
+    >
+  {%- else -%}
+    <div
+      class="announcement-bar announcement-bar-{{ section.id }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.visibility }}"
+      role="region"
+      style="--columns-desktop: {{ section.settings.columns_desktop }};--columns-mobile: {{ section.settings.columns_mobile }};--gap-desktop:{{ section.settings.desktop_spacing | divided_by: 10.0 }}rem;--gap-mobile:{{ section.settings.mobile_spacing | divided_by: 10.0 }}rem;"
+    >
+  {%- endif -%}
+
     <div class="page-width">
       {% if has_mobile_slider or has_desktop_slider %}
         <splide-component
@@ -92,7 +103,12 @@
         </splide-component>
       {% endif %}
     </div>
-  </div>
+
+  {%- if section.settings.bar_link != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
 {% endif %}
 
 <script>
@@ -131,6 +147,11 @@
       ],
       "label": "Display on",
       "default": "always-display"
+    },
+    {
+      "type": "url",
+      "id": "bar_link",
+      "label": "Link da Barra Inteira"
     },
     {
       "type": "header",
@@ -349,7 +370,7 @@
     },
     {
       "type": "socials"
-    },
+    }
   ],
   "presets": [
     {
